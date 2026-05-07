@@ -1,0 +1,85 @@
+log:
+  level: info
+
+is:
+  database-uri: "postgres://root:root@postgres:5432/ttn_lorawan?sslmode=disable"
+  email:
+    sender-name: "LoRaWAN Lab"
+    sender-address: "noreply@192.168.2.2"
+  oauth:
+    ui:
+      canonical-url: "http://192.168.2.2:1885/oauth"
+    base-url: "http://192.168.2.2:1885/api/v3"
+
+console:
+  ui:
+    canonical-url: "http://192.168.2.2:1885/console"
+    account-url: "http://192.168.2.2:1885/oauth"
+    is:
+      base-url: "http://192.168.2.2:1885/api/v3"
+    gs:
+      base-url: "http://192.168.2.2:1885/api/v3"
+    ns:
+      base-url: "http://192.168.2.2:1885/api/v3"
+    as:
+      base-url: "http://192.168.2.2:1885/api/v3"
+    js:
+      base-url: "http://192.168.2.2:1885/api/v3"
+    gcs:
+      base-url: "http://192.168.2.2:1885/api/v3"
+  oauth:
+    authorize-url: "http://192.168.2.2:1885/oauth/authorize"
+    token-url: "http://192.168.2.2:1885/oauth/token"
+    logout-url: "http://192.168.2.2:1885/oauth/logout"
+    client-id: "console"
+    client-secret: "console-secret-2026"
+
+http:
+  listen: ":1885"
+  listen-tls: ":8885"
+  cookie:
+    block-key: "4117b3455e8f797806fc2bbc60e85008adb2f9ed92bab1583bda43b814b9402e"
+    hash-key: "1224fe93f7fa5abce7eb1e950840267ced3d4e944373e6d602046183e0df6742"
+
+grpc:
+  listen: ":1884"
+  listen-tls: ":8884"
+  allow-insecure-for-credentials: true
+
+interop:
+  listen: ":1886"
+  listen-tls: ":8886"
+
+redis:
+  address: "redis:6379"
+
+gs:
+  mqtt:
+    listen: ":1882"
+    listen-tls: ":8881"
+  basic-station:
+    listeners:
+      - ":8887"
+  udp:
+    listen: ":1700"
+
+gcs:
+  basic-station:
+    default:
+      lns-uri: "wss://192.168.2.2:8887"
+
+as:
+  mqtt:
+    listen: ":1883"
+    listen-tls: ":8883"
+    public-address: "192.168.2.2:1883"
+    public-tls-address: "192.168.2.2:8883"
+  webhooks:
+    downlink:
+      public-address: "http://192.168.2.2:1885/api/v3"
+
+tls:
+  source: file
+  root-ca: /certs/cert.pem
+  certificate: /certs/cert.pem
+  key: /certs/key.pem

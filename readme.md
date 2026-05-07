@@ -122,6 +122,7 @@ ADMIN_ID=adminlocal
 ADMIN_EMAIL=admin@local.test
 
 POSTGRES_USER=root
+POSTGRES_PASSWORD=root
 POSTGRES_DB=ttn_lorawan
 ```
 

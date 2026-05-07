@@ -5,32 +5,32 @@ is:
   database-uri: "postgres://root:root@postgres:5432/ttn_lorawan?sslmode=disable"
   email:
     sender-name: "LoRaWAN Lab"
-    sender-address: "noreply@192.168.1.2"
+    sender-address: "noreply@186.153.15.54"
   oauth:
     ui:
-      canonical-url: "http://192.168.1.2:1885/oauth"
-    base-url: "http://192.168.1.2:1885/api/v3"
+      canonical-url: "http://186.153.15.54:1885/oauth"
+    base-url: "http://186.153.15.54:1885/api/v3"
 
 console:
   ui:
-    canonical-url: "http://192.168.1.2:1885/console"
-    account-url: "http://192.168.1.2:1885/oauth"
+    canonical-url: "http://186.153.15.54:1885/console"
+    account-url: "http://186.153.15.54:1885/oauth"
     is:
-      base-url: "http://192.168.1.2:1885/api/v3"
+      base-url: "http://186.153.15.54:1885/api/v3"
     gs:
-      base-url: "http://192.168.1.2:1885/api/v3"
+      base-url: "http://186.153.15.54:1885/api/v3"
     ns:
-      base-url: "http://192.168.1.2:1885/api/v3"
+      base-url: "http://186.153.15.54:1885/api/v3"
     as:
-      base-url: "http://192.168.1.2:1885/api/v3"
+      base-url: "http://186.153.15.54:1885/api/v3"
     js:
-      base-url: "http://192.168.1.2:1885/api/v3"
+      base-url: "http://186.153.15.54:1885/api/v3"
     gcs:
-      base-url: "http://192.168.1.2:1885/api/v3"
+      base-url: "http://186.153.15.54:1885/api/v3"
   oauth:
-    authorize-url: "http://192.168.1.2:1885/oauth/authorize"
-    token-url: "http://192.168.1.2:1885/oauth/token"
-    logout-url: "http://192.168.1.2:1885/oauth/logout"
+    authorize-url: "http://186.153.15.54:1885/oauth/authorize"
+    token-url: "http://186.153.15.54:1885/oauth/token"
+    logout-url: "http://186.153.15.54:1885/oauth/logout"
     client-id: "console"
     client-secret: "console-secret-2026"
 
@@ -66,17 +66,17 @@ gs:
 gcs:
   basic-station:
     default:
-      lns-uri: "wss://192.168.1.2:8887"
+      lns-uri: "wss://186.153.15.54:8887"
 
 as:
   mqtt:
     listen: ":1883"
     listen-tls: ":8883"
-    public-address: "192.168.1.2:1883"
-    public-tls-address: "192.168.1.2:8883"
+    public-address: "186.153.15.54:1883"
+    public-tls-address: "186.153.15.54:8883"
   webhooks:
     downlink:
-      public-address: "http://192.168.1.2:1885/api/v3"
+      public-address: "http://186.153.15.54:1885/api/v3"
 
 tls:
   source: file
