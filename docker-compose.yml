@@ -1,0 +1,65 @@
+name: tts
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: tts-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - tts_net
+
+  redis:
+    image: redis:7
+    container_name: tts-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - ./data/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - tts_net
+
+  stack:
+    image: thethingsnetwork/lorawan-stack:3.35.2
+    container_name: tts-stack
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    entrypoint: ["/bin/ttn-lw-stack"]
+    command: ["start", "--config", "/config/ttn-lw-stack-docker.yml"]
+    ports:
+      - "1883:1883"
+      - "8883:8883"
+      - "1885:1885"
+      - "8885:8885"
+      - "8887:8887"
+      - "1700:1700/udp"
+    volumes:
+      - ./config/stack:/config:ro
+      - ./config/certs:/certs:ro
+    networks:
+      - tts_net
+
+networks:
+  tts_net:
+    external: true
